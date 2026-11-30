@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>3. Definición del Alcance (RA1.3) - Proyecto Intermodular ASIR - Night Lounge</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR - Night Lounge</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_caracterizacion/" class="nav-link">1. Caracterización del Reto (RA1.1)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_analisis_contexto/" class="nav-link">2. Análisis del Contexto (RA1.2)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">3. Definición del Alcance (RA1.3)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_requisitos/" class="nav-link">4. Requisitos y Matriz ASIR (RA1.4)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05_arquitectura_red/" class="nav-link">5. Arquitectura de Red</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06_servicios_y_docker/" class="nav-link">6. Servicios y Docker</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07_ejemplos_tecnicos/" class="nav-link">7. Ejemplos Técnicos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../08_conclusiones/" class="nav-link">8. Conclusiones</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../02_analisis_contexto/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../04_requisitos/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#3-ra13-definicion-del-alcance" class="nav-link">3. RA1.3 - Definición del Alcance</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#31-alcance-funcional" class="nav-link">3.1. Alcance funcional</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#32-alcance-tecnico-y-eleccion-de-plataforma" class="nav-link">3.2. Alcance técnico y elección de plataforma</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#33-alcance-temporal-fases-e-hitos" class="nav-link">3.3. Alcance temporal (Fases e Hitos)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#34-alcance-de-recursos" class="nav-link">3.4. Alcance de recursos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="3-ra13-definicion-del-alcance">3. RA1.3 - Definición del Alcance</h1>
+<h2 id="31-alcance-funcional">3.1. Alcance funcional</h2>
+<ul>
+<li><strong>Incluido:</strong> Diseño del portal cautivo Wi-Fi (<em>LoungePass</em>), esquema del sistema de control de aforo, arquitectura del sistema web de comandas con BD relacional y diseño del control multimedia/IoT de sala.</li>
+<li><strong>Excluido:</strong> Desarrollo de software de juegos externos, pasarelas de pago bancario en tiempo real con entidades financieras físicas y mantenimiento de hardware de terceros.</li>
+</ul>
+<h2 id="32-alcance-tecnico-y-eleccion-de-plataforma">3.2. Alcance técnico y elección de plataforma</h2>
+<p>Para el diseño e implementación teórica del proyecto se selecciona <strong>Docker (Contenedorización)</strong> apoyado de especificaciones en <strong>Linux (Debian/Ubuntu)</strong>.
+* <strong>Justificación:</strong> La contenedorización mediante Docker permite aislar el servidor web de comandas, la base de datos MySQL y los paneles multimedia en entornos ligeros, reproducibles y portables sin la sobrecarga de múltiples máquinas virtuales completas. Para la simulación de red se toman como referencia routers/firewalls tipo pfSense/OpenWrt.</p>
+<h2 id="33-alcance-temporal-fases-e-hitos">3.3. Alcance temporal (Fases e Hitos)</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Hito / Entregable</th>
+<th>Duración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fase 1</td>
+<td>Caracterización y Análisis de Requisitos</td>
+<td>Semanas 1-2</td>
+</tr>
+<tr>
+<td>Fase 2</td>
+<td>Diseño de Arquitectura de Red (VLANs, IPs, Wi-Fi)</td>
+<td>Semanas 3-4</td>
+</tr>
+<tr>
+<td>Fase 3</td>
+<td>Definición de Servicios de Red e Infraestructura BD</td>
+<td>Semanas 5-6</td>
+</tr>
+<tr>
+<td>Fase 4</td>
+<td>Especificación de Aplicaciones (Comandas, Aforo, Multimedia)</td>
+<td>Semanas 7-8</td>
+</tr>
+<tr>
+<td>Fase 5</td>
+<td>Documentación Final y Matriz de Trazabilidad</td>
+<td>Semana 9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="34-alcance-de-recursos">3.4. Alcance de recursos</h2>
+<ul>
+<li><strong>Personal:</strong> 1 Administrador de Sistemas / Redes (Rol técnico integral ASIR).</li>
+<li><strong>Software:</strong> Debian 12, Nginx, MySQL/PostgreSQL, Docker, MkDocs, GitHub Actions.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>6. Servicios y Docker - Proyecto Intermodular ASIR - Night Lounge</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR - Night Lounge</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_caracterizacion/" class="nav-link">1. Caracterización del Reto (RA1.1)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_analisis_contexto/" class="nav-link">2. Análisis del Contexto (RA1.2)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_alcance/" class="nav-link">3. Definición del Alcance (RA1.3)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_requisitos/" class="nav-link">4. Requisitos y Matriz ASIR (RA1.4)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05_arquitectura_red/" class="nav-link">5. Arquitectura de Red</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">6. Servicios y Docker</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07_ejemplos_tecnicos/" class="nav-link">7. Ejemplos Técnicos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../08_conclusiones/" class="nav-link">8. Conclusiones</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../05_arquitectura_red/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../07_ejemplos_tecnicos/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#6-servicios-base-de-datos-y-contenedores-docker" class="nav-link">6. Servicios, Base de Datos y Contenedores Docker</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#61-arquitectura-de-contenedores-docker" class="nav-link">6.1. Arquitectura de contenedores Docker</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#62-modelo-de-base-de-datos-esquema-logico" class="nav-link">6.2. Modelo de base de datos (Esquema lógico)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#63-flujo-de-funcionamiento-de-los-servicios" class="nav-link">6.3. Flujo de funcionamiento de los servicios</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#64-copias-de-seguridad-y-continuidad" class="nav-link">6.4. Copias de seguridad y continuidad</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="6-servicios-base-de-datos-y-contenedores-docker">6. Servicios, Base de Datos y Contenedores Docker</h1>
+<p>En este documento se describe el diseño teórico de la capa de aplicaciones y servicios de <strong>Night Lounge</strong>, estructurado mediante contenedores Docker sobre un host Linux en la zona de servidores (<code>VLAN 20</code>).</p>
+<h2 id="61-arquitectura-de-contenedores-docker">6.1. Arquitectura de contenedores Docker</h2>
+<p>La separación por contenedores permite aislar cada servicio, facilitar el mantenimiento y reiniciar componentes concretos sin afectar al resto de la plataforma:</p>
+<table>
+<thead>
+<tr>
+<th>Contenedor / Servicio</th>
+<th>Función principal</th>
+<th>Red / VLAN asociada</th>
+<th>Persistencia (Volúmenes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>reverse-proxy (Nginx)</strong></td>
+<td>Punto de entrada web, enrutamiento interno y terminación TLS/HTTP</td>
+<td>VLAN 20 (<code>192.168.20.10</code>)</td>
+<td>Certificados y configuración</td>
+</tr>
+<tr>
+<td><strong>app-comandas</strong></td>
+<td>Interfaz web para pedidos en sala y panel de cocina/barra</td>
+<td>VLAN 20 (red interna Docker)</td>
+<td>Logs y archivos estáticos</td>
+</tr>
+<tr>
+<td><strong>app-aforo</strong></td>
+<td>Control de ocupación, reservas y estado de salas (Libre/Ocupada/Limpieza)</td>
+<td>VLAN 20 (red interna Docker)</td>
+<td>Configuración de salas</td>
+</tr>
+<tr>
+<td><strong>panel-iot-salas</strong></td>
+<td>Control independiente de audio e iluminación por estancia</td>
+<td>VLAN 20 -&gt; VLAN 30</td>
+<td>Perfiles de escena por sala</td>
+</tr>
+<tr>
+<td><strong>db-relacional (MariaDB/PostgreSQL)</strong></td>
+<td>Almacenamiento centralizado de pedidos, carta, reservas y estados</td>
+<td>VLAN 20 (<code>192.168.20.20</code>)</td>
+<td>Volumen dedicado a datos BD</td>
+</tr>
+<tr>
+<td><strong>dns-dhcp-auth</strong></td>
+<td>Resolución interna, asignación de IPs y soporte de autenticación Wi-Fi</td>
+<td>VLAN 20 (<code>192.168.20.30</code>)</td>
+<td>Zonas DNS y concesiones DHCP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="62-modelo-de-base-de-datos-esquema-logico">6.2. Modelo de base de datos (Esquema lógico)</h2>
+<p>La base de datos relacional centraliza la operativa para mantener coherencia entre salas, pedidos y disponibilidad:</p>
+<ul>
+<li><strong>Salas (<code>salas</code>):</strong> Identificador de sala, capacidad máxima (hasta 12 personas), estado actual (<code>LIBRE</code>, <code>RESERVADA</code>, <code>OCUPADA</code>, <code>LIMPIEZA</code>) y parámetros de audio/iluminación por defecto.</li>
+<li><strong>Productos / Carta (<code>productos</code>):</strong> Identificador, nombre, categoría, precio, disponibilidad y destino de preparación (<code>BARRA</code> o <code>COCINA</code>).</li>
+<li><strong>Pedidos y líneas de pedido (<code>pedidos</code>, <code>detalle_pedido</code>):</strong> Vinculación con la sala/mesa, marca de tiempo, estado del pedido (<code>PENDIENTE</code>, <code>EN_PREPARACION</code>, <code>SERVIDO</code>, <code>CANCELADO</code>) y cantidades.</li>
+<li><strong>Sesiones / Reservas (<code>reservas</code>):</strong> Tramo horario, grupo asignado y control de tiempo de estancia.</li>
+</ul>
+<h2 id="63-flujo-de-funcionamiento-de-los-servicios">6.3. Flujo de funcionamiento de los servicios</h2>
+<ol>
+<li><strong>Acceso y portal cautivo (<em>LoungePass</em>):</strong> El cliente se conecta a la Wi-Fi (<code>VLAN 40</code>), es redirigido al portal cautivo y, una vez validado, puede acceder a la web interna de pedidos de su sala.</li>
+<li><strong>Pedido en sala:</strong> Desde el navegador en su sala, el cliente envía una comanda que llega vía proxy inverso a <code>app-comandas</code>, registra el pedido en la base de datos y lo muestra en tiempo real en barra o cocina.</li>
+<li><strong>Aforo y preparación de sala:</strong> El personal actualiza el estado de la sala desde <code>app-aforo</code> (por ejemplo, al finalizar un turno pasa a <code>LIMPIEZA</code> y tras el aviso a <code>LIBRE</code>).</li>
+<li><strong>Multimedia e IoT por sala:</strong> Los ajustes de volumen e iluminación se envían únicamente a los dispositivos asignados a esa sala en la <code>VLAN 30</code>, evitando cruces con otras estancias.</li>
+</ol>
+<h2 id="64-copias-de-seguridad-y-continuidad">6.4. Copias de seguridad y continuidad</h2>
+<ul>
+<li><strong>Respaldos de base de datos:</strong> Volcado lógico programado diario (por ejemplo, en horas de cierre) y copia en volumen/almacenamiento externo designado.</li>
+<li><strong>Respaldos de configuración:</strong> Copia periódica de archivos <code>docker-compose.yml</code>, configuraciones de proxy y reglas de red.</li>
+<li><strong>Recuperación ante fallos:</strong> Política de reinicio automático de contenedores (<code>restart: unless-stopped</code>) y restauración rápida desde respaldo en caso de corrupción de datos.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

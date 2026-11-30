@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>2. Análisis del Contexto (RA1.2) - Proyecto Intermodular ASIR - Night Lounge</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR - Night Lounge</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_caracterizacion/" class="nav-link">1. Caracterización del Reto (RA1.1)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">2. Análisis del Contexto (RA1.2)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_alcance/" class="nav-link">3. Definición del Alcance (RA1.3)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_requisitos/" class="nav-link">4. Requisitos y Matriz ASIR (RA1.4)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05_arquitectura_red/" class="nav-link">5. Arquitectura de Red</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06_servicios_y_docker/" class="nav-link">6. Servicios y Docker</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07_ejemplos_tecnicos/" class="nav-link">7. Ejemplos Técnicos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../08_conclusiones/" class="nav-link">8. Conclusiones</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../01_caracterizacion/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../03_alcance/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#2-ra12-analisis-del-contexto" class="nav-link">2. RA1.2 - Análisis del Contexto</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#21-contexto-empresarial" class="nav-link">2.1. Contexto empresarial</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#22-contexto-tecnologico" class="nav-link">2.2. Contexto tecnológico</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#23-contexto-del-mercado" class="nav-link">2.3. Contexto del mercado</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#24-contexto-social-y-geografico-talavera-de-la-reina" class="nav-link">2.4. Contexto social y geográfico (Talavera de la Reina)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#25-analisis-dafo" class="nav-link">2.5. Análisis DAFO</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="2-ra12-analisis-del-contexto">2. RA1.2 - Análisis del Contexto</h1>
+<h2 id="21-contexto-empresarial">2.1. Contexto empresarial</h2>
+<p>Night Lounge se constituye como una PyME del sector de servicios y ocio. Su modelo de negocio se basa en la reserva por tiempo de salas privadas de alta capacidad combinada con la venta de consumiciones mediante aplicación web interna.</p>
+<h2 id="22-contexto-tecnologico">2.2. Contexto tecnológico</h2>
+<p>Al tratarse de una instalación de nueva creación, no existe deuda técnica ni infraestructura heredada. Se adopta un enfoque basado en software libre, arquitectura cliente-servidor y virtualización/contenedorización teórica para minimizar costes de licencias.</p>
+<h2 id="23-contexto-del-mercado">2.3. Contexto del mercado</h2>
+<p>El sector del ocio nocturno demanda propuestas personalizadas, seguras y de menor impacto acústico general. La combinación de privacidad en pequeños/medianos grupos con servicios informáticos integrados (app de pedidos, Wi-Fi propia y domótica) representa una ventaja competitiva diferencial frente a locales tradicionales.</p>
+<h2 id="24-contexto-social-y-geografico-talavera-de-la-reina">2.4. Contexto social y geográfico (Talavera de la Reina)</h2>
+<p>El proyecto se localiza en <strong>Talavera de la Reina (Toledo)</strong>, municipio clave en el noroeste de Castilla-La Mancha. La ubicación se beneficia de una amplia población juvenil y universitaria, así como de excelentes conexiones de transporte, requiriendo una oferta tecnológica adaptada a perfiles digitales.</p>
+<h2 id="25-analisis-dafo">2.5. Análisis DAFO</h2>
+<h3 id="debilidades">Debilidades</h3>
+<ul>
+<li>Elevada dependencia de la red local para la operativa diaria (comandas y control de salas).</li>
+<li>Requisito de formación básica al personal de hostelería en el uso de los paneles digitales.</li>
+</ul>
+<h3 id="oportunidades">Oportunidades</h3>
+<ul>
+<li>Ausencia de ofertas similares con alto nivel de digitalización en Talavera de la Reina.</li>
+<li>Posibilidad de escalado del modelo informático a nuevas franquicias o locales.</li>
+</ul>
+<h3 id="fortalezas">Fortalezas</h3>
+<ul>
+<li>Segmentación estricta de red que garantiza alta seguridad y aislamiento de datos.</li>
+<li>Uso de tecnologías estándar (Docker, Linux, SQL) que simplifican el mantenimiento.</li>
+</ul>
+<h3 id="amenazas">Amenazas</h3>
+<ul>
+<li>Posibles caídas en el suministro eléctrico o ataques de denegación de servicio en la Wi-Fi pública.</li>
+<li>Riesgo de saturación del espectro inalámbrico por densidad de dispositivos móviles.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
