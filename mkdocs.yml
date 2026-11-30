@@ -2,4 +2,7 @@ site_name: Proyecto Intermodular ASIR - Night Lounge
 
 nav:
   - Inicio: index.md
-  - Introducción: 01_introduccion.md
+  - 1. Caracterización del Reto (RA1.1): 01_caracterizacion.md
+  - 2. Análisis del Contexto (RA1.2): 02_analisis_contexto.md
+  - 3. Definición del Alcance (RA1.3): 03_alcance.md
+  - 4. Requisitos y Matriz ASIR (RA1.4): 04_requisitos.md
